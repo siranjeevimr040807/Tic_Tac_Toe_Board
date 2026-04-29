@@ -1,17 +1,50 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+public class TicTacToe {
 
-    <groupId>org.example</groupId>
-    <artifactId>Tiktactoe</artifactId>
-    <version>1.0-SNAPSHOT</version>
+        static char[][] board = new char[3][3];
 
-    <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
+        public static void main(String[] args) {
 
-</project>
+        // Example board setup (you can change values for testing)
+        board[0][0] = 'X';
+        board[0][1] = 'X';
+        board[0][2] = 'X';
+
+        System.out.println(hasWon('X'));
+        }
+
+        static boolean hasWon(char symbol) {
+
+        // Check rows
+        for (int i = 0; i < 3; i++) {
+        if (board[i][0] == symbol &&
+        board[i][1] == symbol &&
+        board[i][2] == symbol) {
+        return true;
+        }
+        }
+
+        // Check columns
+        for (int j = 0; j < 3; j++) {
+        if (board[0][j] == symbol &&
+        board[1][j] == symbol &&
+        board[2][j] == symbol) {
+        return true;
+        }
+        }
+
+        // Check diagonals
+        if (board[0][0] == symbol &&
+        board[1][1] == symbol &&
+        board[2][2] == symbol) {
+        return true;
+        }
+
+        if (board[0][2] == symbol &&
+        board[1][1] == symbol &&
+        board[2][0] == symbol) {
+        return true;
+        }
+
+        return false;
+        }
+        }
